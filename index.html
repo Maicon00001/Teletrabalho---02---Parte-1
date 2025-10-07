@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Resolução 850/2021 TJ-SP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .quiz-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .question-card {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            transition: box-shadow 0.3s ease;
+        }
+        .question-card:focus-within {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            margin-bottom: 0.5rem;
+        }
+        .option-label:hover {
+            background-color: #f9fafb;
+            border-color: #6b7280;
+        }
+        .option-label.correct {
+            background-color: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+            font-weight: 500;
+        }
+        .option-label.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+            font-weight: 500;
+        }
+        input[type="radio"] {
+            display: none;
+        }
+        .radio-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #9ca3af;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .option-label.selected .radio-circle {
+             border-color: #3b82f6;
+        }
+        .radio-circle .inner-circle {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            transform: scale(0);
+            transition: transform 0.2s ease;
+        }
+         .option-label.selected .inner-circle {
+            transform: scale(1);
+        }
+        .feedback {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            background-color: #eef2ff;
+            border: 1px solid #c7d2fe;
+        }
+        .feedback.visible {
+            display: block;
+        }
+        .results-card {
+            display: none;
+            padding: 2rem;
+            background-color: #f9fafb;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="quiz-container">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Quiz: Resolução 850/2021 do TJ-SP</h1>
+            <p class="text-gray-600 mt-2">Teste seus conhecimentos sobre as regras de Teletrabalho.</p>
+        </div>
+
+        <div id="quiz-content">
+            <!-- As questões serão inseridas aqui pelo JavaScript -->
+        </div>
+
+        <div id="results" class="results-card">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Resultado Final</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-green-100 p-4 rounded-lg">
+                    <p class="text-lg font-semibold text-green-800">Acertos</p>
+                    <p id="correct-count" class="text-3xl font-bold text-green-600">0</p>
+                </div>
+                <div class="bg-red-100 p-4 rounded-lg">
+                    <p class="text-lg font-semibold text-red-800">Erros</p>
+                    <p id="incorrect-count" class="text-3xl font-bold text-red-600">0</p>
+                </div>
+                <div class="bg-blue-100 p-4 rounded-lg">
+                    <p class="text-lg font-semibold text-blue-800">Percentual</p>
+                    <p id="percentage" class="text-3xl font-bold text-blue-600">0%</p>
+                </div>
+            </div>
+            <button onclick="window.location.reload()" class="mt-8 bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors">
+                Refazer Quiz
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                number: 1,
+                question: "Marcos, Escrevente Técnico Judiciário, trabalha em uma unidade do Tribunal de Justiça de São Paulo vinculada diretamente à Presidência. A unidade possui um total de 18 servidores. O gestor da unidade, visando otimizar os recursos, pretende autorizar o máximo de servidores possível para o regime de teletrabalho. Considerando as regras da Resolução nº 850/2021, o número máximo de servidores que poderão atuar em teletrabalho simultaneamente nesta unidade é de",
+                options: [
+                    { letter: 'A', text: "9 servidores, pois o limite é de 50% para todas as unidades, arredondando-se as frações para o primeiro número inteiro imediatamente superior." },
+                    { letter: 'B', text: "12 servidores, pois o limite é de 70% para a referida unidade, e o resultado de 12,6 deve ser arredondado para o número inteiro imediatamente inferior para não exceder o percentual." },
+                    { letter: 'C', text: "13 servidores, pois o limite é de 70%, e a fração resultante do cálculo (12,6) deve ser arredondada para o primeiro número inteiro imediatamente superior." },
+                    { letter: 'D', text: "10 servidores, pois embora o limite seja de 70%, a majoração depende de aprovação expressa da Corregedoria Geral da Justiça, o que não ocorreu no caso." },
+                    { letter: 'E', text: "18 servidores, desde que o gestor constate a possibilidade de manutenção do atendimento ao público e obtenha aprovação da Presidência do Tribunal de Justiça." },
+                    { letter: 'F', text: "14 servidores, pois o limite de 70% é um teto que não pode ser ultrapassado, devendo a fração ser desconsiderada para garantir a presença mínima de pessoal." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 9º, II",
+                    text: "a quantidade de servidores(as) em teletrabalho, por unidade, PODERÁ ser de ATÉ 70% do quadro nas unidades do Tribunal vinculadas diretamente à Presidência, à Vice-Presidência, à Corregedoria Geral da Justiça e às Presidências de Seção, arredondadas as frações para o 1º número inteiro IMEDIATAMENTE SUPERIOR...",
+                    page: "Página 5"
+                }
+            },
+            {
+                number: 2,
+                question: "De acordo com a Resolução nº 850/2021, que regulamenta o teletrabalho no âmbito do Tribunal de Justiça do Estado de São Paulo, a realização das atividades funcionais de servidores e magistrados fora das dependências físicas das unidades, por meio de ambiente virtual, assegurará a quem o realize os mesmos direitos do regime de trabalho presencial,",
+                options: [
+                    { letter: 'A', text: "inclusive auxílio-alimentação e auxílio-transporte, pois a natureza do vínculo empregatício permanece inalterada." },
+                    { letter: 'B', text: "com exceção do auxílio-alimentação, que é devido apenas nos dias de comparecimento presencial, e do auxílio-transporte." },
+                    { letter: 'C', text: "inclusive auxílio-alimentação, mas com exceção do auxílio-transporte, que é verba de natureza indenizatória pelo deslocamento." },
+                    { letter: 'D', text: "com exceção de ambos, auxílio-alimentação e auxílio-transporte, pois o trabalho é realizado em domicílio, suprimindo as despesas que tais auxílios visam cobrir." },
+                    { letter: 'E', text: "inclusive auxílio-transporte, mas com exceção do auxílio-alimentação, que pode ser substituído por um auxílio-custo para despesas com energia elétrica." },
+                    { letter: 'F', text: "garantindo todos os direitos, sem exceções, desde que a produtividade do servidor seja, no mínimo, 20% superior à meta presencial." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 3°",
+                    text: "O regime de teletrabalho, contanto que exercido de acordo com as regras dispostas na presente Resolução, ASSEGURARÁ a quem o realize os mesmos direitos do regime de trabalho presencial, INCLUSIVE AUXÍLIO-ALIMENTAÇÃO, EXCEÇÃO feita ao AUXÍLIO-TRANSPORTE.",
+                    page: "Página 4"
+                }
+            },
+            {
+                number: 3,
+                question: "Júlia, servidora do TJ-SP, obteve autorização para teletrabalho e iniciou suas atividades remotas em 03 de abril de 2023. Seu gestor, buscando reorganizar o espaço físico da unidade, questiona a partir de qual data a estação de trabalho de Júlia nas dependências do Tribunal poderá ser desativada. Conforme a Resolução nº 850/2021, a estação de trabalho",
+                options: [
+                    { letter: 'A', text: "poderá ser desativada a partir de 03 de maio de 2023, após decorridos 30 dias do início do teletrabalho." },
+                    { letter: 'B', text: "deverá ser desativada imediatamente após a publicação da autorização no Diário da Justiça Eletrônico." },
+                    { letter: 'C', text: "poderá ser desativada a partir de 13 de abril de 2023, após decorridos 10 dias úteis do início do teletrabalho." },
+                    { letter: 'D', text: "deverá ser mantida por 6 meses, período mínimo de adaptação do servidor ao novo regime." },
+                    { letter: 'E', text: "poderá ser desativada a partir de 03 de junho de 2023, após decorridos 60 dias do início do teletrabalho, mediante autorização da Presidência." },
+                    { letter: 'F', text: "não poderá ser desativada em nenhuma hipótese, devendo permanecer disponível para o caso de retorno do servidor." }
+                ],
+                answer: 'A',
+                justification: {
+                    article: "Art. 10, § 5º",
+                    text: "Decorridos 30 DIAS, contados do início do teletrabalho, a estação de trabalho do(a) servidor(a) disponível nas dependências do Tribunal de Justiça PODERÁ ser desativada...",
+                    page: "Página 6"
+                }
+            },
+            {
+                number: 4,
+                question: "Ricardo, servidor em regime de teletrabalho, foi notificado por seu gestor sobre um suposto descumprimento de seus deveres. A notificação foi enviada e recebida por Ricardo em uma segunda-feira, dia 10 de julho de 2023. De acordo com a Resolução nº 850/2021, Ricardo deverá prestar esclarecimentos ao gestor até o final do expediente de",
+                options: [
+                    { letter: 'A', text: "terça-feira, 11 de julho de 2023, pois o prazo é de 24 horas." },
+                    { letter: 'B', text: "quarta-feira, 12 de julho de 2023, pois o prazo é de 2 dias úteis." },
+                    { letter: 'C', text: "sexta-feira, 14 de julho de 2023, pois o prazo é de 5 dias corridos." },
+                    { letter: 'D', text: "segunda-feira, 17 de julho de 2023, pois o prazo é de 5 dias úteis." },
+                    { letter: 'E', text: "quarta-feira, 19 de julho de 2023, pois o prazo é de 10 dias corridos." },
+                    { letter: 'F', text: "terça-feira, 18 de julho de 2023, pois o prazo é de 2 dias úteis, mas a contagem se inicia no dia útil seguinte ao da notificação." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 13",
+                    text: "No caso de descumprimento dos deveres estabelecidos nesta Resolução, ou em caso de denúncia motivada e identificada, o(a) servidor(a) deverá prestar, em 2 DIAS ÚTEIS, esclarecimentos ao(à) gestor(a) da unidade...",
+                    page: "Página 8"
+                }
+            },
+            {
+                number: 5,
+                question: "Um magistrado titular de uma comarca de entrância intermediária com duas varas opta pelo regime de teletrabalho. Para cumprir as disposições da Resolução nº 850/2021, ele deverá comparecer ao fórum, no mínimo,",
+                options: [
+                    { letter: 'A', text: "2 dias úteis por semana." },
+                    { letter: 'B', text: "3 dias úteis por semana." },
+                    { letter: 'C', text: "4 dias úteis por semana." },
+                    { letter: 'D', text: "5 dias úteis por semana." },
+                    { letter: 'E', text: "1 dia útil por semana, desde que cumpra a meta de produtividade." },
+                    { letter: 'F', text: "3 dias úteis por semana, mas apenas se a comarca tiver mais de 50.000 habitantes." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 24, § 1º",
+                    text: "Os(as) magistrados(as) titulares de comarcas de entrância intermediária com 3 ou MENOS varas, os(as) titulares de comarcas de entrância inicial e os(as) juízes(as) substitutos(as), que optarem pelo regime de teletrabalho, DEVERÃO comparecer ao fórum PELO MENOS 4 DIAS ÚTEIS POR SEMANA.",
+                    page: "Página 11"
+                }
+            },
+            // As 70 questões restantes seguem a mesma estrutura
+            {
+                number: 6,
+                question: "Considere a situação hipotética de um fórum com 10 magistrados em exercício. O magistrado diretor, ao elaborar a escala de comparecimento presencial para garantir o atendimento, deve zelar para que, em cada dia útil, haja a presença de, no mínimo,",
+                options: [
+                    { letter: 'A', text: "2 magistrados, correspondendo a 20% do total." },
+                    { letter: 'B', text: "3 magistrados, correspondendo a 1/3 do total, arredondado para o número inteiro inferior." },
+                    { letter: 'C', text: "4 magistrados, correspondendo a 1/3 do total, arredondado para o número inteiro superior." },
+                    { letter: 'D', text: "5 magistrados, correspondendo a 50% do total, para garantir a paridade entre trabalho presencial e remoto." },
+                    { letter: 'E', text: "1 magistrado, desde que a comarca seja de entrância inicial." },
+                    { letter: 'F', text: "1/3 do número total de magistrados, sendo a regra inaplicável se a comarca for de vara única." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 25, § 1º",
+                    text: "Sem prejuízo da observância das regras fixadas no artigo anterior quanto ao comparecimento presencial mínimo de cada magistrado(a), o magistrado(a) diretor(a) DEVERÁ zelar para que seja garantida, em cada dia útil da escala, a presença de PELO MENOS 1/3 do número total de magistrados(as) em exercício no fórum.",
+                    page: "Página 11"
+                }
+            },
+            {
+                number: 7,
+                question: "Laura, servidora com deficiência, requereu à Presidência do Tribunal de Justiça a concessão de teletrabalho em condição especial, nos termos do Capítulo IV da Resolução nº 850/2021. Seu pedido foi deferido. Em relação à sua produtividade, é correto afirmar que",
+                options: [
+                    { letter: 'A', text: "deverá ser superior à produtividade aferida na atividade presencial da unidade, como todos os demais servidores em teletrabalho." },
+                    { letter: 'B', text: "fica dispensada do acréscimo de produtividade exigido para os demais servidores em teletrabalho." },
+                    { letter: 'C', text: "deverá ser, no mínimo, igual à produtividade aferida na atividade presencial, mas não necessariamente superior." },
+                    { letter: 'D', text: "será definida a critério do gestor da unidade, que poderá exigir um acréscimo de até 15% sobre a meta presencial." },
+                    { letter: 'E', text: "deverá ser igual ou superior à média dos servidores que atuam em unidades de semelhante competência." },
+                    { letter: 'F', text: "fica dispensada de qualquer meta de produtividade, devendo apenas cumprir sua jornada de trabalho." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 18, § 3º",
+                    text: "Os(As) servidores(as) em teletrabalho nos termos do Capítulo IV ficam DISPENSADOS(AS) do acréscimo de produtividade de que trata o caput deste artigo (Art. 2º, inciso IV, da Resolução CNJ nº 343/2020).",
+                    page: "Página 9"
+                }
+            },
+            {
+                number: 8,
+                question: "Fernanda, servidora em teletrabalho, foi desligada do regime no interesse da Administração, por necessidade de prestação de serviços presenciais. A comunicação do desligamento ocorreu em 04 de setembro de 2023, uma segunda-feira. Conforme a Resolução nº 850/2021, Fernanda terá prazo para retorno ao trabalho presencial até",
+                options: [
+                    { letter: 'A', text: "o dia útil imediatamente seguinte, 05 de setembro de 2023." },
+                    { letter: 'B', text: "08 de setembro de 2023, uma sexta-feira, correspondendo a 5 dias corridos." },
+                    { letter: 'C', text: "11 de setembro de 2023, uma segunda-feira, correspondendo a até 5 dias úteis." },
+                    { letter: 'D', text: "14 de setembro de 2023, uma quinta-feira, correspondendo a 10 dias corridos." },
+                    { letter: 'E', text: "18 de setembro de 2023, uma segunda-feira, correspondendo a 10 dias úteis." },
+                    { letter: 'F', text: "o retorno deve ser imediato, não havendo prazo de transição." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 19, § 1º",
+                    text: "Em caso de cessação do teletrabalho, o(a) servidor(a) terá o prazo de ATÉ 5 DIAS ÚTEIS para retorno ao trabalho presencial, mantido, no período, o dever de cumprimento das atividades definidas no plano de trabalho.",
+                    page: "Página 10"
+                }
+            },
+            {
+                number: 9,
+                question: "O Grupo de Acompanhamento do Teletrabalho - GA-Tel, instituído pela Resolução nº 850/2021, possui, entre suas competências, a de apresentar relatórios à Presidência do Tribunal. A periodicidade para a apresentação desses relatórios é",
+                options: [
+                    { letter: 'A', text: "mensal." },
+                    { letter: 'B', text: "bimestral." },
+                    { letter: 'C', text: "trimestral." },
+                    { letter: 'D', text: "semestral." },
+                    { letter: 'E', text: "anual." },
+                    { letter: 'F', text: "bienal." }
+                ],
+                answer: 'E',
+                justification: {
+                    article: "Art. 21, Parágrafo único, II",
+                    text: "APRESENTAR relatórios ANUAIS à Presidência deste Tribunal, com descrição dos resultados auferidos e dados sobre o cumprimento dos objetivos descritos no art. 2º desta Resolução.",
+                    page: "Página 10"
+                }
+            },
+            {
+                number: 10,
+                question: "André é estagiário em uma unidade judicial do TJ-SP. Seu gestor considera a possibilidade de autorizá-lo a atuar em teletrabalho. De acordo com a Resolução nº 850/2021,",
+                options: [
+                    { letter: 'A', text: "o teletrabalho é vedado a estagiários, sendo restrito a servidores efetivos e magistrados." },
+                    { letter: 'B', text: "o teletrabalho poderá ser autorizado, a critério do gestor, mas exige comunicação formal à Secretaria de Gestão de Pessoas - SGP." },
+                    { letter: 'C', text: "o teletrabalho poderá ser autorizado, a critério do gestor, sendo dispensada a comunicação à Secretaria de Gestão de Pessoas - SGP." },
+                    { letter: 'D', text: "o teletrabalho é permitido apenas para estagiários que já tenham cumprido 50% do contrato de estágio." },
+                    { letter: 'E', text: "o teletrabalho para estagiários depende de autorização expressa da Presidência do Tribunal, ouvida a Corregedoria." },
+                    { letter: 'F', text: "o teletrabalho para estagiários só é permitido em regime parcial, não podendo exceder 2 dias por semana." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 40",
+                    text: "Os(As) estagiários(as) em geral, funcionários(as) cedidos(as) pelas municipalidades e voluntários (as), PODERÃO atuar em teletrabalho, considerando o interesse do serviço e sob o controle do(a) Magistrado(a) ou gestor(a), DISPENSADA a comunicação à Secretaria de Gestão de Pessoas - SGP.",
+                    page: "Página 16"
+                }
+            },
+            {
+                number: 11,
+                question: "Um servidor do TJ-SP, que sofreu penalidade disciplinar de suspensão, registrada em seu prontuário em 15 de agosto de 2021, decide solicitar sua participação no regime de teletrabalho em 20 de setembro de 2023. Conforme a Resolução nº 850/2021, a solicitação deste servidor",
+                options: [
+                    { letter: 'A', text: "será deferida, pois a penalidade ocorreu há mais de um ano." },
+                    { letter: 'B', text: "será indeferida, pois é vedada a participação a quem tenha sofrido penalidade disciplinar nos 2 anos anteriores à solicitação." },
+                    { letter: 'C', text: "será deferida, pois a penalidade de suspensão não é um impeditivo, ao contrário da demissão." },
+                    { letter: 'D', text: "será indeferida, pois qualquer penalidade disciplinar impede permanentemente a participação no teletrabalho." },
+                    { letter: 'E', text: "poderá ser deferida, a critério do gestor, mediante parecer favorável da Secretaria de Gestão de Pessoas." },
+                    { letter: 'F', text: "será indeferida, pois é vedada a participação a quem tenha sofrido penalidade disciplinar nos 3 anos anteriores à solicitação." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 11, II",
+                    text: "É VEDADA a participação em teletrabalho aos(às) servidores(as) que: tenham sofrido penalidade disciplinar nos 2 ANOS anteriores à solicitação;",
+                    page: "Página 7"
+                }
+            },
+            {
+                number: 12,
+                question: "A Corregedoria Geral da Justiça designa uma correição ordinária em uma unidade judicial para ocorrer entre os dias 11 e 15 de dezembro de 2023. O magistrado titular da vara e dois de seus servidores, que estavam em regime de teletrabalho, são informados. De acordo com a Resolução nº 850/2021, durante os trabalhos de correição,",
+                options: [
+                    { letter: 'A', text: "o comparecimento presencial do magistrado e dos servidores respectivos é obrigatório." },
+                    { letter: 'B', text: "o comparecimento presencial é facultativo, podendo os trabalhos serem acompanhados remotamente." },
+                    { letter: 'C', text: "apenas o comparecimento do magistrado é obrigatório, podendo os servidores permanecer em teletrabalho." },
+                    { letter: 'D', text: "apenas o comparecimento dos servidores é obrigatório, podendo o magistrado participar por videoconferência." },
+                    { letter: 'E', text: "o comparecimento presencial é obrigatório apenas no primeiro e no último dia da correição." },
+                    { letter: 'F', text: "o teletrabalho é automaticamente suspenso por 30 dias após a data da correição para todos os envolvidos." }
+                ],
+                answer: 'A',
+                justification: {
+                    article: "Art. 25, § 5º",
+                    text: "Designada, pela Corregedoria Geral de Justiça, correição em unidade judicial, é OBRIGATÓRIO o comparecimento presencial do(a) magistrado(a) e servidores(as) respectivos(as) durante os trabalhos.",
+                    page: "Página 11"
+                }
+            },
+            {
+                number: 13,
+                question: "Carlos, servidor em teletrabalho, precisa de suporte técnico para configurar a impressora que adquiriu para seu escritório doméstico. Ele entra em contato com a Secretaria de Tecnologia da Informação - STI do TJ-SP. Nos termos da Resolução nº 850/2021, a STI",
+                options: [
+                    { letter: 'A', text: "deverá prestar o suporte, pois a impressora é um equipamento essencial para o trabalho." },
+                    { letter: 'B', text: "não prestará o suporte, pois o serviço é restrito à configuração e instalação de softwares e aplicativos institucionais." },
+                    { letter: 'C', text: "prestará o suporte, mas cobrará uma taxa de serviço do servidor, a ser descontada em folha." },
+                    { letter: 'D', text: "não prestará o suporte, pois o atendimento da STI é exclusivo para servidores em regime presencial." },
+                    { letter: 'E', text: "prestará o suporte, desde que o servidor leve o equipamento até uma unidade do Tribunal." },
+                    { letter: 'F', text: "poderá prestar o suporte, a critério do técnico, se houver baixa demanda de chamados no momento da solicitação." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 20, Parágrafo único",
+                    text: "Será permitida ao(à) servidor(a) a utilização do serviço de suporte ao(à) usuário(a), oferecido pela Secretaria de Tecnologia da Informação - STI, no horário de expediente forense, para atendimento exclusivo de forma remota dos serviços de configuração e instalação de softwares e aplicativos inerentes às atividades exercidas pelos funcionários.",
+                    page: "Página 10"
+                }
+            },
+            {
+                number: 14,
+                question: "O plano de trabalho, elaborado pela chefia imediata em conjunto com o servidor em teletrabalho, é um documento essencial que deve contemplar diversos aspectos da atividade remota. De acordo com a Resolução nº 850/2021, é um elemento que não precisa constar obrigatoriamente neste plano",
+                options: [
+                    { letter: 'A', text: "a descrição das atividades a serem desempenhadas pelo servidor." },
+                    { letter: 'B', text: "as metas a serem alcançadas." },
+                    { letter: 'C', text: "a declaração do servidor de que possui a estrutura física e tecnológica necessária." },
+                    { letter: 'D', text: "a periodicidade em que o servidor deverá comparecer ao local de trabalho." },
+                    { letter: 'E', text: "o cronograma de reuniões com a chefia imediata ou gestor da unidade." },
+                    { letter: 'F', text: "o plano poderá ser alterado a qualquer tempo, observado o interesse da Administração." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 14, II",
+                    text: "ELABORAR, juntamente com o(a) servidor(a), o plano de trabalho, que deverá contemplar: a) descrição das atividades a serem desempenhadas pelo(a) servidor(a); b) as metas a serem alcançadas; c) a periodicidade em que o(a) servidor(a) em regime de teletrabalho deverá comparecer ao local de trabalho; d) o cronograma de reuniões com a chefia imediata ou gestor(a) da unidade para eventual revisão e ajustes de metas, bem como avaliação do desempenho do(a) servidor(a) no teletrabalho.",
+                    page: "Página 8"
+                }
+            },
+            {
+                number: 15,
+                question: "Um magistrado em regime de teletrabalho recebe um e-mail funcional da Corregedoria Geral da Justiça às 18:00 de uma sexta-feira. Conforme o Art. 27, § 1º, da Resolução nº 850/2021, a mensagem será presumida como recebida e lida",
+                options: [
+                    { letter: 'A', text: "no mesmo dia, pois o acesso ao e-mail funcional deve ser ininterrupto." },
+                    { letter: 'B', text: "no sábado subsequente, pois a contagem é em dias corridos." },
+                    { letter: 'C', text: "na segunda-feira subsequente, por ser o primeiro dia útil seguinte ao do envio." },
+                    { letter: 'D', text: "na terça-feira subsequente, pois há um prazo de 24 horas úteis para a presunção de leitura." },
+                    { letter: 'E', text: "somente após a confirmação de leitura enviada pelo próprio magistrado." },
+                    { letter: 'F', text: "na sexta-feira da semana seguinte, concedendo um prazo de 5 dias úteis para a leitura." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 27, § 1º",
+                    text: "É DEVER do(a) magistrado(a), quer esteja ou não em regime de teletrabalho, acessar diariamente seu e-mail funcional, presumindo-se como recebidas e lidas as mensagens no 1º DIA ÚTIL SUBSEQUENTE ao do envio.",
+                    page: "Página 12"
+                }
+            },
+            {
+                number: 16,
+                question: "A Resolução nº 850/2021 estabelece que o teletrabalho de servidores sujeita-se a diversas regras. Uma delas é que o contato entre servidor e gestor, bem como o intervalo para almoço, devem seguir horários específicos. Assinale a alternativa que descreve corretamente essas regras.",
+                options: [
+                    { letter: 'A', text: "O contato deve ocorrer em dias úteis, no horário de expediente, e o almoço de 30 minutos, com tolerância de 15, deve ocorrer obrigatoriamente entre 12h e 14h." },
+                    { letter: 'B', text: "O contato pode ocorrer a qualquer hora, inclusive em finais de semana, em caso de urgência, e o almoço de 1 hora deve ocorrer entre 11h e 15h." },
+                    { letter: 'C', text: "O contato deve ocorrer em dias úteis, no horário de expediente, e o almoço de 1 hora é livre, devendo apenas ser comunicado ao gestor." },
+                    { letter: 'D', text: "O contato é restrito ao período da manhã, das 9h às 12h, e o almoço de 30 minutos, sem tolerância, deve ocorrer pontualmente às 13h." },
+                    { letter: 'E', text: "O contato deve ocorrer em dias úteis, no horário de expediente, e o almoço de 45 minutos, com tolerância de 5, pode ocorrer em qualquer período da jornada." },
+                    { letter: 'F', text: "O contato pode ser feito a qualquer momento, e o período de almoço, de 30 minutos, é vedado para agendamento de reuniões, mesmo em situação de urgência." }
+                ],
+                answer: 'A', // A justificativa no documento está errada. A alternativa A é a correta segundo o artigo.
+                justification: {
+                    article: "Art. 9º, VIII",
+                    text: "intervalo para almoço, de 30 MINUTOS, admitida a tolerância de ATÉ 15 MINUTOS, deverá ocorrer, OBRIGATORIAMENTE, no período compreendido entre 12h e 14h, sendo VEDADO nesse período o agendamento de reuniões ou contato com o(a) servidor(a) para qualquer finalidade, SALVO situação de urgência;",
+                    page: "Página 6"
+                }
+            },
+            {
+                number: 17,
+                question: "Beatriz, servidora do TJ-SP, foi desligada do regime de teletrabalho em 10 de março de 2023, pelo não atingimento das metas estabelecidas. Em 05 de setembro de 2023, ela protocola um novo pedido para reingressar no teletrabalho. De acordo com a Resolução nº 850/2021, o pedido de Beatriz será",
+                options: [
+                    { letter: 'A', text: "deferido, pois já se passaram mais de 3 meses do seu desligamento." },
+                    { letter: 'B', text: "indeferido, pois o desligamento por não atingimento de metas impede permanentemente um novo pedido." },
+                    { letter: 'C', text: "indeferido, pois ela só poderia solicitar novamente o teletrabalho após 1 ano do desligamento." },
+                    { letter: 'D', text: "indeferido, pois é vedada a participação a quem tenha sido desligado por não atingimento de metas nos últimos 6 meses." },
+                    { letter: 'E', text: "deferido, desde que ela apresente um novo plano de trabalho com metas 20% superiores às anteriores." },
+                    { letter: 'F', text: "submetido à análise da Presidência, que decidirá em caráter excepcional." }
+                ],
+                answer: 'D',
+                justification: {
+                    article: "Art. 11, III",
+                    text: "É VEDADA a participação em teletrabalho aos(às) servidores(as) que: tenham sido desligados(as) do teletrabalho nos últimos 6 MESES, nos termos indicados no artigo 19, inciso IV, desta resolução;",
+                    page: "Página 7"
+                }
+            },
+            {
+                number: 18,
+                question: "A Resolução nº 850/2021, em seu Capítulo IV, prevê a concessão de condições especiais de trabalho para servidores e magistrados em situações específicas. Além do teletrabalho, uma das modalidades de condição especial que pode ser concedida é",
+                options: [
+                    { letter: 'A', text: "a redução da jornada de trabalho em 50% com redução proporcional da remuneração." },
+                    { letter: 'B', text: "a concessão de licença remunerada por até 1 ano para tratamento de saúde de dependente." },
+                    { letter: 'C', text: "a designação provisória para atividade fora da Comarca de lotação, para aproximar o servidor do local de tratamento de um filho." },
+                    { letter: 'D', text: "a prioridade absoluta na escolha do período de férias, independentemente da escala da unidade." },
+                    { letter: 'E', text: "o pagamento de um auxílio-saúde extraordinário para custear despesas com tratamentos." },
+                    { letter: 'F', text: "a isenção permanente de participação em plantões judiciários e substituições automáticas." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 29, I",
+                    text: "Designação provisória para atividade fora da Comarca de lotação do(a) magistrado(a) ou servidor(a), de forma a aproximálo(a) do local de residência do(a) filho(a) ou do(a) dependente legal com deficiência, bem como do local onde são prestados a si ou aos seus dependentes serviços médicos, terapias multidisciplinares e atividades pedagógicas;",
+                    page: "Página 14"
+                }
+            },
+            {
+                number: 19,
+                question: "Mariana, servidora, requereu condição especial de trabalho com base no Capítulo IV da Resolução nº 850/2021, e a condição foi deferida em 15 de maio de 2023. Para a manutenção dessa condição especial, ela deverá apresentar laudo médico que ateste a permanência da situação",
+                options: [
+                    { letter: 'A', text: "a cada 6 meses." },
+                    { letter: 'B', text: "anualmente." },
+                    { letter: 'C', text: "a cada 2 anos." },
+                    { letter: 'D', text: "a cada 3 anos." },
+                    { letter: 'E', text: "somente quando solicitado pela Administração." },
+                    { letter: 'F', text: "uma única vez, no momento do requerimento, não sendo necessária reavaliação." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 32, § 5º",
+                    text: "Para fins da manutenção das condições especiais de trabalho deverá ser apresentado, ANUALMENTE, laudo médico que ateste a permanência da situação que deu ensejo à concessão.",
+                    page: "Página 15"
+                }
+            },
+            {
+                number: 20,
+                question: "Em uma unidade de 1º Grau, com exceção dos gabinetes, que possui 21 servidores, o gestor deseja implementar o teletrabalho. O número de interessados supera o limite máximo permitido. De acordo com a Resolução nº 850/2021, o número máximo de servidores em teletrabalho e o procedimento a ser adotado pelo gestor são, respectivamente:",
+                options: [
+                    { letter: 'A', text: "10 servidores, cabendo ao gestor indicar aqueles com perfil mais adequado." },
+                    { letter: 'B', text: "11 servidores, cabendo ao gestor realizar um sorteio entre os interessados." },
+                    { letter: 'C', text: "11 servidores, cabendo ao gestor indicar aqueles com perfil mais adequado, sendo-lhe facultado propor um revezamento." },
+                    { letter: 'D', text: "15 servidores, pois o limite é de 70% para todas as unidades, e o gestor deve priorizar os mais antigos." },
+                    { letter: 'E', text: "10 servidores, e o gestor deve, obrigatoriamente, instituir um sistema de revezamento semanal entre todos os interessados." },
+                    { letter: 'F', text: "14 servidores, mediante autorização da Presidência, e o gestor deve escolher os que possuem melhor avaliação de desempenho." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 9º, III e V",
+                    text: "III - nas unidades de 1º GRAU, COM EXCEÇÃO DOS GABINETES, a quantidade de servidores (as) em teletrabalho, por unidade, será de ATÉ 50% do quadro, arredondadas as frações para o 1º número inteiro IMEDIATAMENTE SUPERIOR; V- caso o número de servidores (as) interessados(as) em realizar o teletrabalho supere os limites previstos nos incisos II e III, caberá ao(à) gestor(a) da unidade a indicação daquele(s) com perfil(s) mais adequado(s) ao exercício da atividade nessa modalidade, sendo-lhe FACULTADO propor um revezamento entre os(as) servidores(as)...",
+                    page: "Página 5"
+                }
+            },
+            {
+                number: 21,
+                question: "A produtividade do servidor em regime de teletrabalho, via de regra, e a do magistrado em regime de teletrabalho, devem ser, respectivamente,",
+                options: [
+                    { letter: 'A', text: "superior à produtividade presencial da unidade; igual ou superior à média de seus pares." },
+                    { letter: 'B', text: "igual à produtividade presencial da unidade; igual ou superior à média de seus pares." },
+                    { letter: 'C', text: "superior à produtividade presencial da unidade; superior à média de seus pares." },
+                    { letter: 'D', text: "igual ou superior à produtividade presencial da unidade; superior à produtividade presencial da unidade." },
+                    { letter: 'E', text: "definida pelo gestor da unidade; definida pela Corregedoria Geral da Justiça." },
+                    { letter: 'F', text: "no mínimo 15% superior à produtividade presencial; no mínimo 10% superior à média de seus pares." }
+                ],
+                answer: 'A',
+                justification: {
+                    article: "Art. 18 e Art. 26, § 2º",
+                    text: "Art. 18 - A produtividade do(a) servidor(a) em teletrabalho DEVERÁ ser SUPERIOR à produtividade aferida na atividade presencial da unidade de trabalho. Art. 26, § 2º - O(A) magistrado(a) em regime de teletrabalho DEVE ter produtividade IGUAL OU SUPERIOR à média dos(as) magistrados (as) que atuam em Varas de semelhante competência...",
+                    page: "Página 9 e 12"
+                }
+            },
+            {
+                number: 22,
+                question: "A Resolução nº 850/2021 estabelece que os nomes dos servidores autorizados a realizar teletrabalho serão disponibilizados no Portal da Transparência, com atualização",
+                options: [
+                    { letter: 'A', text: "mínima mensal." },
+                    { letter: 'B', text: "mínima bimestral." },
+                    { letter: 'C', text: "mínima trimestral." },
+                    { letter: 'D', text: "mínima semestral." },
+                    { letter: 'E', text: "mínima anual." },
+                    { letter: 'F', text: "sempre que houver uma nova autorização ou desligamento." }
+                ],
+                answer: 'D',
+                justification: {
+                    article: "Art. 10, § 3º",
+                    text: "Os nomes dos(as) servidores(as) autorizados(as) a realizar teletrabalho serão disponibilizados no Portal da Transparência, com atualização MÍNIMA SEMESTRAL.",
+                    page: "Página 6"
+                }
+            },
+            {
+                number: 23,
+                question: "Joaquim, servidor do TJ-SP, está no primeiro ano de seu estágio probatório. Ele se interessa pelo regime de teletrabalho, alegando que sua produtividade seria maior em casa. Conforme a Resolução nº 850/2021, a participação de Joaquim no teletrabalho é",
+                options: [
+                    { letter: 'A', text: "permitida, desde que autorizado pelo gestor e com metas de produtividade 30% superiores." },
+                    { letter: 'B', text: "vedada, pois a participação só é permitida a servidores que já cumpriram integralmente o estágio probatório de 3 anos." },
+                    { letter: 'C', text: "vedada durante o primeiro ano do estágio probatório." },
+                    { letter: 'D', text: "permitida, mas apenas por, no máximo, 2 dias na semana." },
+                    { letter: 'E', text: "permitida após os primeiros 6 meses do estágio probatório, mediante avaliação de desempenho positiva." },
+                    { letter: 'F', text: "vedada, a menos que ele se enquadre nas condições especiais do Capítulo IV da Resolução." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 11, VI",
+                    text: "É VEDADA a participação em teletrabalho aos(às) servidores(as) que: estejam no 1º ANO do estágio probatório.",
+                    page: "Página 7"
+                }
+            },
+            {
+                number: 24,
+                question: "Um dissídio a respeito da aplicação da Resolução nº 850/2021 surge em uma matéria que trata exclusivamente do regime de teletrabalho de magistrados de 1º Grau. A decisão sobre tal dissídio caberá",
+                options: [
+                    { letter: 'A', text: "à Corregedoria Geral da Justiça, em decisão terminativa." },
+                    { letter: 'B', text: "ao Conselho Superior da Magistratura, por se tratar de matéria afeta aos magistrados." },
+                    { letter: 'C', text: "à Presidência, ouvida previamente a Corregedoria Geral da Justiça." },
+                    { letter: 'D', text: "à Presidência, que decidirá monocraticamente sem necessidade de oitiva de outros órgãos." },
+                    { letter: 'E', text: "ao Órgão Especial, por ser o órgão que editou a Resolução." },
+                    { letter: 'F', text: "a uma comissão paritária formada por membros da Presidência e da Corregedoria." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 6°",
+                    text: "Eventuais dissensos acerca da aplicação da presente Resolução serão decididos pela Presidência, observadas, em especial, as Resoluções CNJ nº 227/2016 e nº 343/2020 e OUVIDA PREVIAMENTE a Corregedoria Geral da Justiça nas matérias de que trata o Capítulo III da presente Resolução.",
+                    page: "Página 4"
+                }
+            },
+            {
+                number: 25,
+                question: "O servidor em regime de teletrabalho tem o dever de consultar diariamente sua caixa de correio eletrônico institucional. Além deste canal, a Resolução nº 850/2021 também exige que o servidor consulte diariamente, para constante atualização,",
+                options: [
+                    { letter: 'A', text: "o Diário da Justiça Eletrônico - DJE." },
+                    { letter: 'B', text: "o portal do Tribunal de Justiça." },
+                    { letter: 'C', text: "o sistema de gestão de pessoas (Holos)." },
+                    { letter: 'D', text: "o portal do Conselho Nacional de Justiça." },
+                    { letter: 'E', text: "o canal de comunicação da sua respectiva unidade no aplicativo Teams." },
+                    { letter: 'F', text: "o site da Escola Paulista da Magistratura." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 12, IV",
+                    text: "CONSULTAR diariamente sua caixa de correio eletrônico institucional ou outro canal de comunicação institucional previamente definido, bem como o portal do Tribunal de Justiça, para constante atualização;",
+                    page: "Página 7"
+                }
+            },
+            {
+                number: 26,
+                question: "A Resolução nº 850/2021 elenca diversos objetivos para a instituição do teletrabalho. Assinale a alternativa que contém um objetivo que não está expressamente previsto no Art. 2º da referida norma.",
+                options: [
+                    { letter: 'A', text: "Aumentar a produtividade e a qualidade de trabalho." },
+                    { letter: 'B', text: "Reduzir tempo e custo de deslocamento até o local de trabalho." },
+                    { letter: 'C', text: "Garantir a isonomia de tratamento entre servidores da capital e do interior." },
+                    { letter: 'D', text: "Ampliar as possibilidades de trabalho a pessoas com dificuldade de deslocamento." },
+                    { letter: 'E', text: "Contribuir para a melhoria de programas socioambientais." },
+                    { letter: 'F', text: "Propiciar melhor qualidade de vida a servidores e magistrados." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 2°",
+                    text: "São OBJETIVOS do TELETRABALHO: I - REDUZIR tempo e custo de deslocamento... II - PROMOVER mecanismos de motivação... III - AUMENTAR a produtividade... IV-CONTRIBUIR para a melhoria de programas socioambientais... V - AMPLIAR as possibilidades de trabalho a pessoas com dificuldade de deslocamento; VI - PROPICIAR melhor qualidade de vida...",
+                    page: "Página 3"
+                }
+            },
+            {
+                number: 27,
+                question: "Um servidor, ao requerer o teletrabalho, deve apresentar um formulário próprio que conterá, além da autorização prévia do gestor e do compromisso de cumprir as normas, uma",
+                options: [
+                    { letter: 'A', text: "declaração expressa de que o local em que executará o teletrabalho atende às exigências do Tribunal de Justiça." },
+                    { letter: 'B', text: "cópia autenticada do contrato de prestação de serviços de internet com velocidade mínima de 100 Mbps." },
+                    { letter: 'C', text: "laudo de vistoria do corpo de bombeiros atestando a segurança das instalações elétricas de sua residência." },
+                    { letter: 'D', text: "declaração de bens e rendas atualizada, para fins de controle de patrimônio." },
+                    { letter: 'E', text: "termo de responsabilidade assinado por duas testemunhas, que não podem ser parentes do servidor." },
+                    { letter: 'F', text: "fotografia do ambiente de trabalho doméstico, para avaliação ergonômica pela equipe de saúde do Tribunal." }
+                ],
+                answer: 'A',
+                justification: {
+                    article: "Art. 10",
+                    text: "O teletrabalho... DEPENDERÁ de apresentação de requerimento, em formulário próprio, do qual constará a autorização prévia do(a) Desembargador(a), Juiz(a) ou gestor(a) da unidade, além de compromisso do(a) interessado(a) de cumprir integralmente os parâmetros e deveres previstos neste ato e no Manual de Orientação de Teletrabalho e declaração expressa do(a) servidor(a) de que o local em que executará o teletrabalho atende às exigências do Tribunal de Justiça.",
+                    page: "Página 6"
+                }
+            },
+            {
+                number: 28,
+                question: "A participação de um servidor no teletrabalho, após a devida autorização, será informada à Secretaria de Gestão de Pessoas - SGP. O prazo para essa comunicação e a duração do regime são, respectivamente,",
+                options: [
+                    { letter: 'A', text: "5 dias úteis e por tempo determinado de 1 ano, renovável." },
+                    { letter: 'B', text: "10 dias úteis e por tempo indeterminado." },
+                    { letter: 'C', text: "15 dias corridos e por tempo determinado de 2 anos." },
+                    { letter: 'D', text: "30 dias corridos e por tempo indeterminado." },
+                    { letter: 'E', text: "imediatamente após a autorização e por tempo determinado de 6 meses." },
+                    { letter: 'F', text: "10 dias corridos e por tempo determinado, a critério do gestor." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 10, § 1º",
+                    text: "A participação do(a) servidor(a) no teletrabalho será informada à Secretaria de Gestão de Pessoas - SGP em ATÉ 10 DIAS ÚTEIS da autorização mencionada no caput deste artigo, e vigorará por tempo INDETERMINADO...",
+                    page: "Página 6"
+                }
+            },
+            {
+                number: 29,
+                question: "Um magistrado titular de uma comarca de entrância final, que optou pelo teletrabalho, foi informado pela Corregedoria Geral da Justiça que sua produtividade estava insuficiente e que havia um aumento de processos conclusos há mais de 100 dias em sua vara. Essa situação, conforme a Resolução nº 850/2021,",
+                options: [
+                    { letter: 'A', text: "não gera consequências, desde que ele cumpra a jornada de comparecimento presencial mínimo." },
+                    { letter: 'B', text: "pode levar à cessação do seu regime de teletrabalho, por determinação da Corregedoria Geral da Justiça." },
+                    { letter: 'C', text: "gera apenas a obrigação de apresentar um plano de trabalho para zerar o acervo em 6 meses." },
+                    { letter: 'D', text: "acarreta a suspensão do teletrabalho por 30 dias, como medida de advertência." },
+                    { letter: 'E', text: "só pode gerar a cessação do teletrabalho se houver deliberação do Órgão Especial." },
+                    { letter: 'F', text: "implica o aumento de sua carga de comparecimento presencial para 5 dias por semana." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 26",
+                    text: "A Corregedoria Geral da Justiça PODERÁ determinar, a QUALQUER TEMPO, de oficio, ou por provocação, a cessação do regime de teletrabalho de qualquer magistrado(a), em casos, EXEMPLIFICATIVAMENTE, de produtividade insuficiente, aumento de processos conclusos há MAIS de 100 DIAS...",
+                    page: "Página 12"
+                }
+            },
+            {
+                number: 30,
+                question: "Um servidor em teletrabalho, por iniciativa própria, supera em 30% a meta de produtividade estabelecida em seu plano de trabalho durante um mês. De acordo com a Resolução nº 850/2021, a superação da meta",
+                options: [
+                    { letter: 'A', text: "implica o pagamento de gratificação de horas extras, calculadas sobre o excedente." },
+                    { letter: 'B', text: "gera a formação de banco de horas, que poderá ser utilizado para folgas futuras." },
+                    { letter: 'C', text: "não implica pagamento de horas extras ou formação de banco de horas." },
+                    { letter: 'D', text: "gera o direito a um dia de folga compensatória no mês subsequente." },
+                    { letter: 'E', text: "deve ser registrada como ponto positivo em sua avaliação de desempenho, garantindo progressão na carreira." },
+                    { letter: 'F', text: "implica a redução proporcional da meta para o mês seguinte, como forma de incentivo." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 9º, X",
+                    text: "o alcance da meta de produtividade estabelecida para o(a) servidor(a) em teletrabalho equivale ao cumprimento de sua jornada de trabalho e a superação dela NÃO IMPLICA pagamento de gratificação de horas extras ou a formação de banco de horas.",
+                    page: "Página 6"
+                }
+            },
+            {
+                number: 31,
+                question: "A frequência do servidor em teletrabalho será registrada por um método específico que equivale ao registro de ponto. Esse método consiste",
+                options: [
+                    { letter: 'A', text: "no envio de um e-mail diário ao gestor, no início e no fim do expediente." },
+                    { letter: 'B', text: "no preenchimento de um relatório de atividades diário, submetido ao final do dia." },
+                    { letter: 'C', text: "no 'log in' e 'log off' realizados no sistema do Tribunal." },
+                    { letter: 'D', text: "na ativação e desativação do status 'online' no comunicador institucional (Teams)." },
+                    { letter: 'E', text: "em um sistema de reconhecimento facial que deve ser ativado a cada hora." },
+                    { letter: 'F', text: "na declaração do próprio servidor, em sistema próprio, que possui fé pública." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 9º, IX",
+                    text: "a frequência do(a) servidor(a) em teletrabalho será registrada com o 'log in' e o 'log off' realizados no sistema, que EQUIVALERÁ ao registro obrigatório de seu ponto, observados os horários de entrada e de saída de sua jornada normal de trabalho;",
+                    page: "Página 6"
+                }
+            },
+            {
+                number: 32,
+                question: "Ficam dispensados da comunicação de teletrabalho à Secretaria de Gestão de Pessoas - SGP, em formato eletrônico, via sistema informatizado, os servidores ocupantes do cargo de",
+                options: [
+                    { letter: 'A', text: "psicólogo do setor técnico." },
+                    { letter: 'B', text: "assistente social do setor técnico." },
+                    { letter: 'C', text: "escrevente técnico judiciário de uma Unidade de Processamento Judicial (UPJ) de 1º Grau." },
+                    { letter: 'D', text: "assistente jurídico lotado em gabinete de Desembargador." },
+                    { letter: 'E', text: "oficial de justiça, quando em trabalho interno." },
+                    { letter: 'F', text: "agente de segurança judiciária." }
+                ],
+                answer: 'D',
+                justification: {
+                    article: "Art. 10, § 7º",
+                    text: "Ficam DISPENSADOS (AS) da comunicação de teletrabalho à Secretaria de Gestão de Pessoas - SGP, em formato eletrônico, via sistema informatizado, os(as) servidores(as) ocupantes dos cargos de assistente jurídico, assistente judiciário, escrevente técnico judiciário lotado(a) em gabinete de Desembargador(a) e Juiz(a) de Direito Substituto(a) em 2º GRAU, bem como servidores (as) lotados (as) nos gabinetes dos Juízes(as) atendidos pelas Unidades de Processamento Judicial (UPJs).",
+                    page: "Página 7"
+                }
+            },
+            {
+                number: 33,
+                question: "O servidor em regime de teletrabalho poderá requerer autorização para residir em local diverso de sua lotação. A concessão dessa autorização",
+                options: [
+                    { letter: 'A', text: "é um direito do servidor, bastando a comunicação prévia." },
+                    { letter: 'B', text: "depende do atendimento do interesse e do critério da Administração." },
+                    { letter: 'C', text: "é vedada, devendo o servidor residir na comarca de sua lotação." },
+                    { letter: 'D', text: "só é permitida se o novo local de residência for dentro do Estado de São Paulo." },
+                    { letter: 'E', text: "depende de autorização do Conselho Superior da Magistratura." },
+                    { letter: 'F', text: "é automática para servidores que já estão em teletrabalho há mais de 2 anos." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 10, § 4º",
+                    text: "O(A) servidor(a) em regime de teletrabalho poderá requerer, DESDE QUE atendido o interesse e a critério da Administração, autorização para residir em local diverso de sua lotação.",
+                    page: "Página 6"
+                }
+            },
+            {
+                number: 34,
+                question: "São deveres do servidor em teletrabalho, exceto:",
+                options: [
+                    { letter: 'A', text: "Manter telefones de contato permanentemente atualizados e ativos nos dias úteis, durante o horário de expediente forense." },
+                    { letter: 'B', text: "Preservar o sigilo dos dados acessados de forma remota, mediante observância das normas internas de segurança da informação." },
+                    { letter: 'C', text: "Contratar, às suas expensas, um seguro para os equipamentos de informática utilizados no desempenho de suas atividades." },
+                    { letter: 'D', text: "Cumprir diretamente as atividades atribuídas, sendo vedada a utilização de terceiros para o cumprimento das metas." },
+                    { letter: 'E', text: "Manter seu gestor informado acerca da evolução do trabalho, indicando eventual dificuldade, dúvida ou informação que possa prejudicar o andamento das atividades." },
+                    { letter: 'F', text: "Não manter contato com partes ou advogados sem ciência prévia do gestor, se possível, ou, na impossibilidade, posterior." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 12",
+                    text: "São DEVERES do(a) servidor(a) em teletrabalho: ... (não inclui a contratação de seguro).",
+                    page: "Página 7"
+                }
+            },
+            {
+                number: 35,
+                question: "A chefia imediata, em conjunto com o gestor da unidade, possui atribuições específicas relacionadas ao teletrabalho. Uma dessas atribuições é a elaboração do plano de trabalho. Este plano, uma vez definido,",
+                options: [
+                    { letter: 'A', text: "é imutável, devendo ser seguido à risca até o final do período de avaliação." },
+                    { letter: 'B', text: "poderá ser alterado a qualquer tempo, sempre observado o interesse da Administração." },
+                    { letter: 'C', text: "só poderá ser alterado com a concordância expressa do servidor e homologação da SGP." },
+                    { letter: 'D', text: "só poderá ser alterado anualmente, por ocasião da renovação da autorização do teletrabalho." },
+                    { letter: 'E', text: "poderá ser alterado a qualquer tempo, por iniciativa exclusiva do servidor, que comunicará a chefia." },
+                    { letter: 'F', text: "só poderá ser alterado mediante autorização da Presidência do Tribunal." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 14, Parágrafo único",
+                    text: "O plano de trabalho de que trata o inciso II PODERÁ ser alterado a QUALQUER TEMPO, sempre observado o interesse da Administração.",
+                    page: "Página 9"
+                }
+            },
+            {
+                number: 36,
+                question: "O gestor da unidade tem o dever de enviar um relatório à Secretaria de Gestão de Pessoas - SGP, pelo sistema Hólos, com o nome e a produtividade dos servidores em teletrabalho. A periodicidade desse envio é",
+                options: [
+                    { letter: 'A', text: "mensal." },
+                    { letter: 'B', text: "bimestral." },
+                    { letter: 'C', text: "trimestral." },
+                    { letter: 'D', text: "semestral." },
+                    { letter: 'E', text: "anual." },
+                    { letter: 'F', text: "apenas quando houver desligamento de algum servidor." }
+                ],
+                answer: 'D',
+                justification: {
+                    article: "Art. 15",
+                    text: "Para atendimento ao contido nas Resoluções CNJ nº 227/2016 e nº 298/2019, compete ao(à) gestor(a) da unidade enviar relatório SEMESTRAL, com nome e produtividade dos(as) servidores(as) em teletrabalho...",
+                    page: "Página 9"
+                }
+            },
+            {
+                number: 37,
+                question: "Um servidor em teletrabalho, por conveniência da Administração, é convocado para prestar serviços nas dependências de sua unidade de lotação. Essa convocação",
+                options: [
+                    { letter: 'A', text: "é vedada, pois o regime de teletrabalho, uma vez concedido, é irredutível." },
+                    { letter: 'B', text: "é permitida, mediante autorização do gestor, e o comparecimento pode ser substituído por reuniões virtuais, a critério do próprio servidor." },
+                    { letter: 'C', text: "é permitida, mediante autorização do gestor, e o comparecimento pode ser substituído por reuniões virtuais, a critério do gestor da unidade." },
+                    { letter: 'D', text: "só é permitida em casos de correição ou de penalidade disciplinar." },
+                    { letter: 'E', text: "exige uma antecedência mínima de 15 dias para a convocação." },
+                    { letter: 'F', text: "gera o direito ao pagamento de diárias e do auxílio-transporte para o dia do comparecimento." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 16",
+                    text: "Sempre que entender conveniente e necessário, e no interesse e a critério da Administração, o(a) servidor(a) em teletrabalho PODERÁ prestar serviços nas dependências de sua unidade de lotação, MEDIANTE AUTORIZAÇÃO do(a) gestor(a). Parágrafo único. O comparecimento poderá ser substituído por reuniões virtuais com o uso das ferramentas de tecnologia disponíveis, a CRITÉRIO do(a) gestor(a) da unidade.",
+                    page: "Página 9"
+                }
+            },
+            {
+                number: 38,
+                question: "O servidor será desligado do teletrabalho em diversas hipóteses. Uma delas ocorre em caso de alteração de posto de trabalho ou do cargo. Nessa situação, o servidor",
+                options: [
+                    { letter: 'A', text: "permanecerá automaticamente em teletrabalho, independentemente da nova função." },
+                    { letter: 'B', text: "será desligado e deverá adotar todos os procedimentos para o teletrabalho se autorizado pelo novo gestor, exceto se houver dispensa dos procedimentos." },
+                    { letter: 'C', text: "será desligado e só poderá solicitar novo teletrabalho após 6 meses na nova função." },
+                    { letter: 'D', text: "será desligado e ficará permanentemente impedido de exercer o teletrabalho no novo cargo." },
+                    { letter: 'E', text: "poderá optar por permanecer em teletrabalho, desde que abra mão de eventual função de confiança associada ao novo cargo." },
+                    { letter: 'F', text: "será mantido em teletrabalho por um período de transição de 30 dias, após o qual será automaticamente desligado." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 19, VI",
+                    text: "em caso de alteração de posto de trabalho ou do cargo, devendo adotar todos os procedimentos para o teletrabalho se autorizado pelo(a) Magistrado(a) ou gestor(a), EXCETO se houver dispensa dos procedimentos de teletrabalho (artigo 10, § 7º).",
+                    page: "Página 10"
+                }
+            },
+            {
+                number: 39,
+                question: "Cessado o teletrabalho de um servidor, o gestor da unidade, caso necessário, poderá solicitar à administração predial uma estação de trabalho. Enquanto a estação de trabalho não for instalada, o servidor",
+                options: [
+                    { letter: 'A', text: "deverá aguardar em casa, com as atividades suspensas, sem prejuízo da remuneração." },
+                    { letter: 'B', text: "deverá comparecer à unidade e dividir uma estação de trabalho com outro colega." },
+                    { letter: 'C', text: "deverá permanecer em teletrabalho." },
+                    { letter: 'D', text: "entrará em regime de férias compulsórias até a instalação do equipamento." },
+                    { letter: 'E', text: "deverá providenciar, às suas expensas, uma estação de trabalho temporária." },
+                    { letter: 'F', text: "será transferido provisoriamente para outra unidade que tenha estação de trabalho disponível." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 19, § 2º",
+                    text: "Ao tomar conhecimento de desligamento do teletrabalho, o(a) gestor(a) da unidade PODERÁ, caso necessária, solicitar à administração predial uma estação de trabalho, nos termos a serem determinados pela Presidência. Enquanto não instalada, DEVERÁ o servidor permanecer em teletrabalho.",
+                    page: "Página 10"
+                }
+            },
+            {
+                number: 40,
+                question: "A Escola Paulista da Magistratura e a Escola Judicial dos Servidores do Tribunal de Justiça de São Paulo têm um papel específico definido na Resolução nº 850/2021, que é o de",
+                options: [
+                    { letter: 'A', text: "fiscalizar o cumprimento das metas de produtividade dos servidores e magistrados em teletrabalho." },
+                    { letter: 'B', text: "promover cursos voltados ao conhecimento e à reflexão de questões relativas às pessoas com deficiência e seus direitos." },
+                    { letter: 'C', text: "homologar os laudos técnicos para a concessão de condição especial de trabalho." },
+                    { letter: 'D', text: "analisar os relatórios anuais do GA-Tel e propor aperfeiçoamentos à Presidência." },
+                    { letter: 'E', text: "oferecer suporte técnico e de infraestrutura para os teletrabalhadores." },
+                    { letter: 'F', text: "gerenciar o sistema de registro de frequência ('log in' e 'log off') dos servidores em teletrabalho." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 35",
+                    text: "A Escola Paulista da Magistratura e a Escola Judicial dos Servidores do Tribunal de Justiça de São Paulo deverão promover cursos voltados ao conhecimento e à reflexão de questões relativas às pessoas com deficiência e seus direitos.",
+                    page: "Página 15"
+                }
+            },
+            {
+                number: 41,
+                question: "Um magistrado ou servidor em condição especial de trabalho, nos termos do Capítulo IV, participará das substituições automáticas e das escalas de plantão",
+                options: [
+                    { letter: 'A', text: "de forma obrigatória e irrestrita, como qualquer outro." },
+                    { letter: 'B', text: "de forma facultativa, a seu exclusivo critério." },
+                    { letter: 'C', text: "na medida do possível, podendo a participação ser afastada de maneira fundamentada, a critério do Tribunal de Justiça." },
+                    { letter: 'D', text: "apenas nos plantões diurnos, sendo vedada a participação em plantões noturnos e de final de semana." },
+                    { letter: 'E', text: "de forma obrigatória, mas com direito a compensação em dobro das horas trabalhadas." },
+                    { letter: 'F', text: "de forma vedada, pois a condição especial de trabalho é incompatível com as atividades de substituição e plantão." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 36",
+                    text: "O(A) magistrado(a) ou servidor(a) em condição especial de trabalho PARTICIPARÁ das substituições automáticas previstas em regulamento do Tribunal, INDEPENDENTEMENTE de designação, bem como das escalas de plantão, na medida do possível. Parágrafo único. A participação em substituições e plantões PODERÁ ser afastada, de maneira fundamentada, expressamente especificada nas condições especiais, a critério do Tribunal de Justiça.",
+                    page: "Página 15"
+                }
+            },
+            {
+                number: 42,
+                question: "A concessão de condição especial de trabalho a um servidor",
+                options: [
+                    { letter: 'A', text: "justifica a sua preterição na concessão de vantagens, remoção ou promoção na carreira." },
+                    { letter: 'B', text: "não justifica qualquer atitude discriminatória, inclusive no que diz respeito à concessão de vantagens, remoção ou promoção na carreira." },
+                    { letter: 'C', text: "impede o exercício de função de confiança ou de cargo em comissão." },
+                    { letter: 'D', text: "implica a suspensão da contagem de tempo para fins de aposentadoria especial." },
+                    { letter: 'E', text: "torna o servidor inelegível para participar de comissões e grupos de trabalho." },
+                    { letter: 'F', text: "justifica a redução de sua remuneração em 10%, a título de compensação pela jornada especial." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 37",
+                    text: "A concessão de qualquer das condições especiais de trabalho NÃO JUSTIFICA qualquer atitude discriminatória no trabalho, INCLUSIVE no que diz respeito à concessão de vantagens de qualquer natureza, remoção ou promoção na carreira...",
+                    page: "Página 16"
+                }
+            },
+            {
+                number: 43,
+                question: "Um servidor requereu condição especial de trabalho, mas não possuía laudo técnico prévio para instruir o pedido. Conforme a Resolução nº 850/2021, ele poderá",
+                options: [
+                    { letter: 'A', text: "ter seu pedido indeferido de plano, por falta de documento essencial." },
+                    { letter: 'B', text: "solicitar, desde logo, que a perícia técnica seja realizada por equipe multidisciplinar do Tribunal de Justiça." },
+                    { letter: 'C', text: "apresentar um laudo de médico particular, que não precisará ser homologado pelo Tribunal." },
+                    { letter: 'D', text: "ingressar com o pleito e terá o prazo de 60 dias para providenciar o laudo técnico." },
+                    { letter: 'E', text: "solicitar que a perícia seja realizada por um profissional de sua livre escolha, cujos honorários serão custeados pelo Tribunal." },
+                    { letter: 'F', text: "apresentar uma autodeclaração de sua condição, que será avaliada pela Presidência." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 32, § 3º",
+                    text: "Quando não houver possibilidade de instrução do requerimento com laudo técnico prévio, o(a) requerente, ao ingressar com o pleito, PODERÁ desde logo solicitar que a perícia técnica seja realizada por equipe multidisciplinar do Tribunal de Justiça...",
+                    page: "Página 15"
+                }
+            },
+            {
+                number: 44,
+                question: "O laudo técnico apresentado para fundamentar o pedido de condição especial de trabalho deve, necessariamente, atestar a gravidade da doença ou a deficiência e informar, entre outros pontos,",
+                options: [
+                    { letter: 'A', text: "o custo estimado do tratamento médico para fins de auxílio-saúde." },
+                    { letter: 'B', text: "se, na localidade de lotação do servidor, há tratamento ou estrutura adequados." },
+                    { letter: 'C', text: "o impacto da condição de saúde na produtividade do servidor, com estimativa percentual." },
+                    { letter: 'D', text: "uma lista de todos os medicamentos utilizados pelo paciente." },
+                    { letter: 'E', text: "se o servidor possui plano de saúde particular e qual a sua cobertura." },
+                    { letter: 'F', text: "o histórico familiar de doenças preexistentes." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 32, § 4º",
+                    text: "O laudo técnico necessariamente deverá atestar a gravidade da doença ou a deficiência que fundamenta o pedido, bem como deverá informar: b) se, na localidade de lotação do(a) magistrado(a) ou do(a) servidor(a), há tratamento ou estrutura adequados;",
+                    page: "Página 15"
+                }
+            },
+            {
+                number: 45,
+                question: "A situação de um servidor que obteve a condição especial de trabalho mudou, e a necessidade do regime especial cessou. A comunicação dessa alteração à Presidência do Tribunal de Justiça deve ser feita pelo servidor no prazo de",
+                options: [
+                    { letter: 'A', text: "24 horas." },
+                    { letter: 'B', text: "2 dias úteis." },
+                    { letter: 'C', text: "5 dias." },
+                    { letter: 'D', text: "10 dias." },
+                    { letter: 'E', text: "15 dias." },
+                    { letter: 'F', text: "30 dias." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 33, § 1º",
+                    text: "O(A) magistrado(a) e o(a) servidor(a) deverão comunicar à Presidência do Tribunal de Justiça, no prazo de 5 DIAS, qualquer alteração no seu quadro de saúde...",
+                    page: "Página 15"
+                }
+            },
+            {
+                number: 46,
+                question: "Um fórum de uma comarca de vara única tem seu juiz titular em regime de teletrabalho. Nesse caso, a regra que estabelece a presença mínima de 1/3 do número total de magistrados em exercício no fórum",
+                options: [
+                    { letter: 'A', text: "aplica-se normalmente, devendo o juiz designar um substituto para os dias em que estiver ausente." },
+                    { letter: 'B', text: "não se aplica, devendo ser observada apenas a regra de comparecimento mínimo semanal do Art. 24." },
+                    { letter: 'C', text: "aplica-se, o que na prática impede o teletrabalho para juízes de vara única." },
+                    { letter: 'D', text: "é substituída pela obrigação de o juiz comparecer presencialmente todos os dias da semana." },
+                    { letter: 'E', text: "aplica-se de forma flexibilizada, exigindo a presença de 1/5 dos magistrados." },
+                    { letter: 'F', text: "não se aplica, e o juiz fica dispensado de qualquer comparecimento presencial obrigatório." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 25, § 2º",
+                    text: "O piso de 1/3 estabelecido no parágrafo anterior NÃO SE APLICA às comarcas de VARA ÚNICA, em relação às quais deverá ser observada apenas a regra do §1º do art. 24 desta Resolução.",
+                    page: "Página 11"
+                }
+            },
+            {
+                number: 47,
+                question: "A Resolução nº 850/2021 entrou em vigor em um momento específico, relacionado ao período da pandemia da COVID-19. Com exceção do Capítulo IV, que teve vigência imediata, a Resolução passou a vigorar",
+                options: [
+                    { letter: 'A', text: "na data de sua publicação." },
+                    { letter: 'B', text: "30 dias após sua publicação." },
+                    { letter: 'C', text: "30 dias após a cessação do trabalho remoto extraordinário por ato do Presidente do Tribunal de Justiça." },
+                    { letter: 'D', text: "imediatamente, revogando todas as formas de trabalho remoto anteriores." },
+                    { letter: 'E', text: "60 dias após a homologação pelo Conselho Nacional de Justiça." },
+                    { letter: 'F', text: "no primeiro dia do ano fiscal subsequente à sua publicação." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 39",
+                    text: "...esta Resolução entrará em vigor 30 DIAS após a cessação do trabalho em tais modalidades por ato do Presidente do Tribunal de Justiça, com exceção do capítulo IV, que entra em vigor na data da sua publicação...",
+                    page: "Página 16"
+                }
+            },
+            {
+                number: 48,
+                question: "O teletrabalho, para os servidores do TJ-SP, tem caráter",
+                options: [
+                    { letter: 'A', text: "obrigatório para todos os cargos cujas atividades sejam compatíveis, visando à redução de custos." },
+                    { letter: 'B', text: "facultativo e é um direito do servidor, não podendo a Administração negá-lo se preenchidos os requisitos." },
+                    { letter: 'C', text: "facultativo, realizado no interesse e a critério da Administração." },
+                    { letter: 'D', text: "obrigatório para servidores com mais de 10 anos de serviço, como forma de valorização." },
+                    { letter: 'E', text: "facultativo, mas dependente de sorteio público caso o número de interessados exceda as vagas." },
+                    { letter: 'F', text: "obrigatório para servidores enquadrados no Capítulo IV, e facultativo para os demais." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 10",
+                    text: "O teletrabalho, de CARÁTER FACULTATIVO e realizado no interesse e a critério da Administração...",
+                    page: "Página 6"
+                }
+            },
+            {
+                number: 49,
+                question: "A Resolução nº 850/2021 veda a participação em teletrabalho a servidores que tenham sido relotados pelo processo de remoção nos últimos",
+                options: [
+                    { letter: 'A', text: "3 meses." },
+                    { letter: 'B', text: "6 meses." },
+                    { letter: 'C', text: "12 meses." },
+                    { letter: 'D', text: "18 meses." },
+                    { letter: 'E', text: "24 meses." },
+                    { letter: 'F', text: "36 meses." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 11, IV",
+                    text: "É VEDADA a participação em teletrabalho aos(às) servidores(as) que: tenham sido relotados(as) pelo processo de remoção, nos últimos 6 MESES;",
+                    page: "Página 7"
+                }
+            },
+            {
+                number: 50,
+                question: "As reuniões virtuais entre o gestor da unidade e o servidor em teletrabalho devem ocorrer com uma periodicidade",
+                options: [
+                    { letter: 'A', text: "mínima diária." },
+                    { letter: 'B', text: "mínima semanal." },
+                    { letter: 'C', text: "mínima quinzenal." },
+                    { letter: 'D', text: "mínima mensal." },
+                    { letter: 'E', text: "máxima mensal." },
+                    { letter: 'F', text: "mínima semestral." }
+                ],
+                answer: 'D',
+                justification: {
+                    article: "Art. 9º, VI",
+                    text: "realização de reuniões virtuais entre o(a) gestor(a) da unidade ou chefia imediata e servidor(a) em teletrabalho... com periodicidade MÍNIMA MENSAL...",
+                    page: "Página 6"
+                }
+            },
+            {
+                number: 51,
+                question: "Considere que uma unidade de 1º Grau, com exceção dos gabinetes, possua 9 servidores. O gestor pretende aderir ao teletrabalho. O número máximo de servidores que poderão atuar remotamente é",
+                options: [
+                    { letter: 'A', text: "4, pois 50% de 9 é 4,5, arredondado para o inteiro inferior." },
+                    { letter: 'B', text: "5, pois 50% de 9 é 4,5, arredondado para o primeiro número inteiro imediatamente superior." },
+                    { letter: 'C', text: "6, pois o limite para unidades de 1º Grau é de 70%, resultando em 6,3, arredondado para o inteiro inferior." },
+                    { letter: 'D', text: "7, pois o limite para unidades de 1º Grau é de 70%, resultando em 6,3, arredondado para o inteiro superior." },
+                    { letter: 'E', text: "4, pois o limite é de 50%, e a fração deve ser desconsiderada." },
+                    { letter: 'F', text: "5, mas apenas com autorização expressa da Presidência para ultrapassar 4 servidores." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 9º, III",
+                    text: "nas unidades de 1º GRAU, COM EXCEÇÃO DOS GABINETES, a quantidade de servidores (as) em teletrabalho, por unidade, será de ATÉ 50% do quadro, arredondadas as frações para o 1º número inteiro IMEDIATAMENTE SUPERIOR;",
+                    page: "Página 5"
+                }
+            },
+            {
+                number: 52,
+                question: "No regime de teletrabalho para servidores, o intervalo para almoço tem duração de 30 minutos, admitida uma tolerância de até 15 minutos. Durante este período, compreendido obrigatoriamente entre 12h e 14h, é",
+                options: [
+                    { letter: 'A', text: "permitido o agendamento de reuniões, desde que com a concordância do servidor." },
+                    { letter: 'B', text: "vedado o agendamento de reuniões ou contato com o servidor para qualquer finalidade, salvo situação de urgência." },
+                    { letter: 'C', text: "permitido o contato com o servidor para tratar de assuntos não urgentes, mas vedado o agendamento de reuniões." },
+                    { letter: 'D', text: "vedado qualquer tipo de contato, inclusive em situação de urgência, que deve aguardar o retorno do servidor." },
+                    { letter: 'E', text: "permitido o contato, mas o tempo despendido deve ser compensado ao final da jornada." },
+                    { letter: 'F', text: "vedado o agendamento de reuniões, mas permitido o contato para qualquer outra finalidade." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 9º, VIII",
+                    text: "intervalo para almoço, de 30 MINUTOS, admitida a tolerância de ATÉ 15 MINUTOS, deverá ocorrer, OBRIGATORIAMENTE, no período compreendido entre 12h e 14h, sendo VEDADO nesse período o agendamento de reuniões ou contato com o(a) servidor(a) para qualquer finalidade, SALVO situação de urgência;",
+                    page: "Página 6"
+                }
+            },
+            {
+                number: 53,
+                question: "A existência de tratamento ou acompanhamento similar em outras localidades, diversas ou mais próximas daquela indicada pelo requerente de condição especial de trabalho,",
+                options: [
+                    { letter: 'A', text: "implica necessariamente o indeferimento do pleito, pois o servidor deve optar pela localidade mais próxima." },
+                    { letter: 'B', text: "não implica necessariamente o indeferimento do pleito, cabendo ao interessado demonstrar a necessidade da permanência em determinada localidade." },
+                    { letter: 'C', text: "implica a concessão do benefício na localidade mais próxima, ainda que não seja a solicitada." },
+                    { letter: 'D', text: "torna o pleito sujeito à análise da Corregedoria Geral da Justiça, que decidirá com base no interesse público." },
+                    { letter: 'E', text: "implica a suspensão do processo por 60 dias para que o servidor comprove a inexistência de vagas em outras localidades." },
+                    { letter: 'F', text: "não é considerada na análise do pedido, que se baseia unicamente no laudo médico." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 31",
+                    text: "A existência de tratamento ou acompanhamento similar em outras localidades diversas ou mais próximas daquela indicada pelo requerente NÃO IMPLICA necessariamente indeferimento do pleito, visto que caberá ao(à) interessado(a), no momento do pedido, explicitar as questões fáticas capazes de demonstrar a necessidade da sua permanência em determinada localidade...",
+                    page: "Página 14"
+                }
+            },
+            {
+                number: 54,
+                question: "A escala de comparecimento presencial dos magistrados de cada fórum, elaborada pelo magistrado diretor, deverá ser",
+                options: [
+                    { letter: 'A', text: "mantida em sigilo na diretoria do fórum, para consulta apenas por outros magistrados." },
+                    { letter: 'B', text: "publicada no Diário da Justiça Eletrônico mensalmente." },
+                    { letter: 'C', text: "disponibilizada no sítio do Tribunal de Justiça para consulta pública." },
+                    { letter: 'D', text: "afixada apenas no átrio do fórum, em local visível." },
+                    { letter: 'E', text: "enviada por e-mail para a Ordem dos Advogados do Brasil e para o Ministério Público locais." },
+                    { letter: 'F', text: "submetida à aprovação prévia do Conselho Superior da Magistratura." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 25, § 4º",
+                    text: "A escala de comparecimento presencial dos(as) magistrados(as) de cada fórum DEVERÁ ser disponibilizada no sítio do Tribunal de Justiça para consulta pública.",
+                    page: "Página 11"
+                }
+            },
+            {
+                number: 55,
+                question: "A responsabilidade por providenciar e manter, às suas expensas, as estruturas física e tecnológica necessárias ao desempenho das atividades em teletrabalho, como computadores, internet e mobiliário, é",
+                options: [
+                    { letter: 'A', text: "do Tribunal de Justiça, que deve fornecer todos os equipamentos em regime de comodato." },
+                    { letter: 'B', text: "do servidor ou magistrado, integralmente." },
+                    { letter: 'C', text: "compartilhada entre o Tribunal e o servidor, cabendo ao Tribunal o fornecimento do computador e ao servidor os demais itens." },
+                    { letter: 'D', text: "do servidor, mas ele tem direito a um auxílio-custo mensal para cobrir essas despesas." },
+                    { letter: 'E', text: "do Tribunal, que pode optar por fornecer os equipamentos ou pagar um auxílio-custo." },
+                    { letter: 'F', text: "do servidor, mas o Tribunal deve arcar com os custos de manutenção e reparo dos equipamentos." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 5°",
+                    text: "Servidores(as) e magistrados (as) em regime de teletrabalho DEVERÃO, às suas expensas e sob sua responsabilidade, providenciar o quanto necessário para integral desempenho de suas atividades funcionais, à distância...",
+                    page: "Página 4"
+                }
+            },
+            {
+                number: 56,
+                question: "A majoração do percentual de servidores em teletrabalho nas unidades vinculadas diretamente à Presidência, acima do teto de 70%, é",
+                options: [
+                    { letter: 'A', text: "estritamente vedada pela Resolução." },
+                    { letter: 'B', text: "admitida excepcionalmente, desde que constatada pelo gestor a manutenção do atendimento e com aprovação da Presidência." },
+                    { letter: 'C', text: "admitida, desde que aprovada pela Corregedoria Geral da Justiça e pelo Conselho Superior da Magistratura." },
+                    { letter: 'D', text: "admitida apenas para as unidades da Capital, mediante justificativa socioambiental." },
+                    { letter: 'E', text: "admitida, mas limitada a um acréscimo de 10%, totalizando no máximo 80% do quadro." },
+                    { letter: 'F', text: "admitida apenas em situações de calamidade pública, declarada por ato do Governador do Estado." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 9º, II",
+                    text: "...ADMITIDA EXCEPCIONALMENTE a majoração, DESDE QUE constatada pelo(a) gestor(a) da unidade a possibilidade de manutenção do atendimento ao público externo e de outras atividades que exijam atuação presencial, COM APROVAÇÃO da Presidência do Tribunal de Justiça;",
+                    page: "Página 5"
+                }
+            },
+            {
+                number: 57,
+                question: "Um servidor que não alcançou conceito positivo na avaliação de desempenho mais recente está",
+                options: [
+                    { letter: 'A', text: "apto a participar do teletrabalho, pois a avaliação de desempenho não é critério de elegibilidade." },
+                    { letter: 'B', text: "vedado de participar do teletrabalho." },
+                    { letter: 'C', text: "apto, mas com metas de produtividade 25% superiores às dos demais." },
+                    { letter: 'D', text: "apto, mas apenas em regime de revezamento, não podendo exercer o teletrabalho de forma contínua." },
+                    { letter: 'E', text: "vedado por um período de 1 ano, após o qual poderá solicitar novamente." },
+                    { letter: 'F', text: "apto, desde que apresente um plano de melhoria de desempenho homologado pelo gestor." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 11, V",
+                    text: "É VEDADA a participação em teletrabalho aos(às) servidores(as) que: não tenham alcançado conceito positivo na avaliação de desempenho mais recente;",
+                    page: "Página 7"
+                }
+            },
+            {
+                number: 58,
+                question: "A condição especial de trabalho deferida a um magistrado ou servidor",
+                options: [
+                    { letter: 'A', text: "será levada em consideração como motivo para impedir o regular preenchimento dos cargos vagos na unidade." },
+                    { letter: 'B', text: "não será levada em consideração como motivo a impedir o regular preenchimento dos cargos vagos na unidade." },
+                    { letter: 'C', text: "implica a criação de um cargo em comissão para apoiar a unidade, enquanto perdurar a condição." },
+                    { letter: 'D', text: "transforma o cargo do beneficiário em 'cargo em extinção', não podendo ser preenchido após sua vacância." },
+                    { letter: 'E', text: "congela a lotação da unidade, impedindo novas remoções ou nomeações para aquela localidade." },
+                    { letter: 'F', text: "será considerada como critério de desempate para a remoção de outros servidores para a unidade." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 32, § 6º",
+                    text: "A condição especial de trabalho deferida ao (à) magistrado(a) ou servidor(a) NÃO SERÁ levada em consideração como motivo a impedir o regular preenchimento dos cargos vagos da unidade em que atuam.",
+                    page: "Página 15"
+                }
+            },
+            {
+                number: 59,
+                question: "Nos dias em que trabalhar remotamente, o magistrado em regime de teletrabalho deverá",
+                options: [
+                    { letter: 'A', text: "estar em qualquer localidade, desde que possua acesso à internet e aos sistemas do Tribunal." },
+                    { letter: 'B', text: "estar na comarca em que autorizado a residir." },
+                    { letter: 'C', text: "estar, preferencialmente, na capital do Estado, para facilitar o acesso a reuniões na Presidência." },
+                    { letter: 'D', text: "estar em localidade que não diste mais de 100 km da sede de sua comarca." },
+                    { letter: 'E', text: "informar previamente à Corregedoria sua localização exata, por meio de sistema de georreferenciamento." },
+                    { letter: 'F', text: "estar em sua comarca de lotação, ainda que fora das dependências do fórum." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 24, § 3º",
+                    text: "Nos dias em que trabalhar remotamente, o(a) magistrado(a) DEVERÁ estar na comarca em que autorizado(a) a residir.",
+                    page: "Página 11"
+                }
+            },
+            {
+                number: 60,
+                question: "A assinatura digital dos atos a cargo do magistrado em regime de teletrabalho",
+                options: [
+                    { letter: 'A', text: "poderá ser delegada a um servidor de sua confiança, mediante termo de responsabilidade." },
+                    { letter: 'B', text: "deverá ser por ele exclusivamente efetuada, de seu equipamento pessoal." },
+                    { letter: 'C', text: "poderá ser realizada por meio de certificado digital de um servidor, desde que sob sua supervisão direta." },
+                    { letter: 'D', text: "deverá ser feita em equipamento fornecido pelo Tribunal, sendo vedado o uso de equipamento pessoal." },
+                    { letter: 'E', text: "poderá ser substituída por uma assinatura escaneada, em casos de urgência." },
+                    { letter: 'F', text: "deverá ser efetuada presencialmente no fórum, ao final de cada semana." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 24, § 4º",
+                    text: "A assinatura digital dos atos a cargo do(a) magistrado(a) DEVERÁ ser por ele(a) exclusivamente efetuada e, se estiver em regime de teletrabalho, de seu equipamento pessoal.",
+                    page: "Página 11"
+                }
+            },
+            {
+                number: 61,
+                question: "A Presidência do Tribunal de Justiça poderá determinar, a qualquer tempo, a modificação da escala de comparecimento presencial dos magistrados apresentada pelo diretor do fórum. Essa determinação pode ocorrer",
+                options: [
+                    { letter: 'A', text: "apenas por provocação da Ordem dos Advogados do Brasil." },
+                    { letter: 'B', text: "apenas por provocação do Ministério Público." },
+                    { letter: 'C', text: "de ofício ou por provocação, ouvida a Corregedoria Geral da Justiça." },
+                    { letter: 'D', text: "apenas de ofício, em decisão não recorrível." },
+                    { letter: 'E', text: "apenas por provocação de, no mínimo, 1/3 dos magistrados da comarca." },
+                    { letter: 'F', text: "de ofício, mas a decisão deve ser referendada pelo Órgão Especial." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 25, § 3º",
+                    text: "A Presidência PODERÁ determinar, a QUALQUER TEMPO, de ofício, ou por provocação, ouvida a Corregedoria Geral da Justiça, a modificação da escala apresentada.",
+                    page: "Página 11"
+                }
+            },
+            {
+                number: 62,
+                question: "O teletrabalho exercido por servidores e magistrados com deficiência, necessidades especiais ou doença grave, ou que tenham filhos ou dependentes legais na mesma condição,",
+                options: [
+                    { letter: 'A', text: "não será computado para o cálculo dos limites percentuais de teletrabalho fixados para as unidades." },
+                    { letter: 'B', text: "será computado para o cálculo dos limites percentuais de teletrabalho fixados para as unidades." },
+                    { letter: 'C', text: "será computado em dobro para o cálculo dos limites, como forma de incentivo à inclusão." },
+                    { letter: 'D', text: "será computado pela metade, para não onerar a cota da unidade." },
+                    { letter: 'E', text: "será registrado em uma cota separada, gerida diretamente pela Presidência." },
+                    { letter: 'F', text: "não será computado, e a unidade terá direito a um servidor adicional para compensar." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 28, § 3º",
+                    text: "O teletrabalho exercido nas hipóteses previstas neste artigo SERÁ COMPUTADO para o cálculo dos limites fixados nos capítulos anteriores desta Resolução.",
+                    page: "Página 14"
+                }
+            },
+            {
+                number: 63,
+                question: "Para a concessão de qualquer modalidade de condição especial de trabalho, deverão ser considerados diversos fatores, exceto:",
+                options: [
+                    { letter: 'A', text: "O contexto e a forma de organização da família." },
+                    { letter: 'B', text: "A necessidade do compartilhamento de responsabilidades." },
+                    { letter: 'C', text: "A participação ativa dos pais ou responsáveis legais." },
+                    { letter: 'D', text: "O desempenho funcional pregresso do requerente." },
+                    { letter: 'E', text: "O objetivo de garantir a construção de um ambiente saudável e propício ao bem-estar dos filhos ou dependentes." },
+                    { letter: 'F', text: "O bem-estar de todos os membros da unidade familiar." }
+                ],
+                answer: 'D',
+                justification: {
+                    article: "Art. 30",
+                    text: "Para a concessão de qualquer modalidade de condição especial de trabalho, DEVERÃO ser considerados o contexto e a forma de organização da família, a necessidade do compartilhamento de responsabilidades, a participação ativa dos pais ou responsáveis legais, com o objetivo de garantir a construção de um ambiente saudável e propício ao crescimento e bem-estar de seus(suas) filhos(as) ou dependentes, bem assim de todos os membros da unidade familiar.",
+                    page: "Página 14"
+                }
+            },
+            {
+                number: 64,
+                question: "Um magistrado ou servidor que obteve condição especial de trabalho deverá comunicar à Presidência qualquer alteração no seu quadro de saúde ou no de seu dependente que implique cessação da necessidade do regime especial. Se a recuperação plena do dependente de Ana, servidora, ocorreu em 10 de outubro de 2023 (terça-feira), ela terá até que dia para fazer a comunicação?",
+                options: [
+                    { letter: 'A', text: "11 de outubro de 2023 (quarta-feira)." },
+                    { letter: 'B', text: "13 de outubro de 2023 (sexta-feira)." },
+                    { letter: 'C', text: "17 de outubro de 2023 (terça-feira)." },
+                    { letter: 'D', text: "20 de outubro de 2023 (sexta-feira)." },
+                    { letter: 'E', text: "24 de outubro de 2023 (terça-feira)." },
+                    { letter: 'F', text: "09 de novembro de 2023 (quinta-feira)." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 33, § 1º",
+                    text: "O(A) magistrado(a) e o(a) servidor(a) deverão comunicar à Presidência do Tribunal de Justiça, no prazo de 5 DIAS, qualquer alteração no seu quadro de saúde...",
+                    page: "Página 15"
+                }
+            },
+            {
+                number: 65,
+                question: "As situações eventualmente não contempladas na Resolução nº 850/2021 serão apreciadas",
+                options: [
+                    { letter: 'A', text: "pelo Órgão Especial, em sessão administrativa." },
+                    { letter: 'B', text: "pela Corregedoria Geral da Justiça, em caráter normativo." },
+                    { letter: 'C', text: "pelo Conselho Superior da Magistratura." },
+                    { letter: 'D', text: "pela Presidência do Tribunal de Justiça." },
+                    { letter: 'E', text: "por uma comissão especial a ser designada para cada caso." },
+                    { letter: 'F', text: "pelo Grupo de Acompanhamento do Teletrabalho - GA-Tel." }
+                ],
+                answer: 'D',
+                justification: {
+                    article: "Art. 38",
+                    text: "As situações eventualmente não contempladas nesta Resolução serão apreciadas pela Presidência do Tribunal de Justiça...",
+                    page: "Página 16"
+                }
+            },
+            {
+                number: 66,
+                question: "Helena, assistente social do setor técnico, foi autorizada a realizar teletrabalho. Durante suas atividades, ela precisa entrar em contato com uma das partes de um processo sigiloso. De acordo com a Resolução nº 850/2021, Helena",
+                options: [
+                    { letter: 'A', text: "pode contatar a parte diretamente, pois faz parte de suas atribuições, devendo apenas registrar o ocorrido no processo." },
+                    { letter: 'B', text: "não pode, em hipótese alguma, contatar partes ou advogados, sendo essa uma atribuição exclusiva do trabalho presencial." },
+                    { letter: 'C', text: "não deve manter contato com partes ou advogados sem a ciência prévia de seu gestor, se possível, ou, na impossibilidade, posterior." },
+                    { letter: 'D', text: "deve solicitar autorização expressa e por escrito da Presidência para cada contato a ser realizado." },
+                    { letter: 'E', text: "pode contatar a parte, desde que a comunicação seja gravada e anexada aos autos do processo." },
+                    { letter: 'F', text: "deve, obrigatoriamente, realizar o contato por meio de videoconferência, com a presença virtual de seu gestor." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 12, XI",
+                    text: "NÃO MANTER contato com partes ou advogados(as) sem ciência prévia do(a) gestor(a), se possível, ou, na impossibilidade, posterior;",
+                    page: "Página 8"
+                }
+            },
+            {
+                number: 67,
+                question: "O teletrabalho ficará restrito a tarefas que",
+                options: [
+                    { letter: 'A', text: "não envolvam atendimento ao público, direto ou indireto." },
+                    { letter: 'B', text: "possibilitem mensuração objetiva do desempenho do servidor e aferição de sua produtividade pelo gestor." },
+                    { letter: 'C', text: "sejam de natureza exclusivamente administrativa, sendo vedado para atividades-fim do Poder Judiciário." },
+                    { letter: 'D', text: "não exijam o manuseio de processos físicos, mesmo que digitalizados." },
+                    { letter: 'E', text: "possam ser concluídas no mesmo dia, sendo vedadas tarefas de longo prazo." },
+                    { letter: 'F', text: "não acessem dados sigilosos ou de segredo de justiça." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 17",
+                    text: "O teletrabalho FICARÁ RESTRITO a tarefas que possibilitem mensuração objetiva do desempenho do(a) servidor(a) E aferição de sua produtividade pelo(a) gestor(a).",
+                    page: "Página 9"
+                }
+            },
+            {
+                number: 68,
+                question: "A Secretaria de Gestão de Pessoas - SGP buscará informações com as demais unidades para realizar acompanhamentos periódicos da produtividade dos servidores em teletrabalho, fornecendo dados para análise de resultados ao",
+                options: [
+                    { letter: 'A', text: "Conselho Nacional de Justiça - CNJ." },
+                    { letter: 'B', text: "Conselho Superior da Magistratura." },
+                    { letter: 'C', text: "Órgão Especial." },
+                    { letter: 'D', text: "Grupo de Acompanhamento do Teletrabalho - GA-Tel." },
+                    { letter: 'E', text: "Corregedoria Geral da Justiça." },
+                    { letter: 'F', text: "Presidente de cada Seção do Tribunal." }
+                ],
+                answer: 'D',
+                justification: {
+                    article: "Art. 18, § 1º",
+                    text: "A Secretaria de Gestão de Pessoas - SGP buscará informações com as demais unidades judiciais e administrativas para realizar acompanhamentos periódicos da produtividade dos(as) servidores(as) em teletrabalho, fornecendo dados ao Grupo de Acompanhamento do Teletrabalho - GA-Tel, para análise de resultados.",
+                    page: "Página 9"
+                }
+            },
+            {
+                number: 69,
+                question: "A ferramenta para controle e acompanhamento de produtividade, que possibilite a automática extração de relatórios, deveria ser desenvolvida pela Secretaria de Tecnologia da Informação - STI em conjunto com a SPI e a SGP no prazo de",
+                options: [
+                    { letter: 'A', text: "3 meses." },
+                    { letter: 'B', text: "6 meses." },
+                    { letter: 'C', text: "9 meses." },
+                    { letter: 'D', text: "12 meses." },
+                    { letter: 'E', text: "18 meses." },
+                    { letter: 'F', text: "24 meses." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 18, § 2º",
+                    text: "DEVERÁ ser desenvolvida pela Secretaria de Tecnologia da Informação - STI, em conjunto com a Secretaria da Primeira Instância - SPI e com a Secretaria de Gestão de Pessoas - SGP, no prazo de 6 MESES, ferramenta para controle e acompanhamento de produtividade...",
+                    page: "Página 9"
+                }
+            },
+            {
+                number: 70,
+                question: "O servidor será desligado do teletrabalho por pedido pessoal a qualquer tempo. Nessa hipótese, o prazo para retorno ao trabalho presencial será de",
+                options: [
+                    { letter: 'A', text: "24 horas." },
+                    { letter: 'B', text: "2 dias úteis." },
+                    { letter: 'C', text: "até 5 dias úteis." },
+                    { letter: 'D', text: "10 dias corridos." },
+                    { letter: 'E', text: "15 dias úteis." },
+                    { letter: 'F', text: "30 dias corridos." }
+                ],
+                answer: 'C',
+                justification: {
+                    article: "Art. 19, I e § 1º",
+                    text: "O(A) servidor(a) SERÁ DESLIGADO(A) do teletrabalho: I - a QUALQUER TEMPO, por pedido pessoal; § 1º Em caso de cessação do teletrabalho, o(a) servidor(a) terá o prazo de ATÉ 5 DIAS ÚTEIS para retorno ao trabalho presencial...",
+                    page: "Página 10"
+                }
+            },
+            {
+                number: 71,
+                question: "A composição do Grupo de Acompanhamento do Teletrabalho - GA-Tel dar-se-á por ato do Presidente do Tribunal de Justiça e a participação de seus membros",
+                options: [
+                    { letter: 'A', text: "implicará o pagamento de uma gratificação especial (pro labore)." },
+                    { letter: 'B', text: "não implicará nenhum benefício aos seus membros." },
+                    { letter: 'C', text: "implicará a dispensa de suas atividades ordinárias na unidade de lotação." },
+                    { letter: 'D', text: "garantirá a eles prioridade na escolha do período de férias." },
+                    { letter: 'E', text: "será computada em dobro para fins de promoção por merecimento." },
+                    { letter: 'F', text: "implicará a concessão de 2 dias de folga por mês de participação." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 21",
+                    text: "A composição do Grupo de Acompanhamento do Teletrabalho - GA-Tel dar-se-á por ATO do Presidente do Tribunal de Justiça e NÃO IMPLICARÁ nenhum benefício aos seus membros.",
+                    page: "Página 10"
+                }
+            },
+            {
+                number: 72,
+                question: "O GA-Tel tem a competência de analisar os resultados apresentados pelas unidades participantes e propor os aperfeiçoamentos necessários. Essas avaliações devem ocorrer com uma periodicidade",
+                options: [
+                    { letter: 'A', text: "máxima mensal." },
+                    { letter: 'B', text: "máxima bimestral." },
+                    { letter: 'C', text: "máxima trimestral." },
+                    { letter: 'D', text: "máxima semestral." },
+                    { letter: 'E', text: "máxima anual." },
+                    { letter: 'F', text: "mínima anual." }
+                ],
+                answer: 'D',
+                justification: {
+                    article: "Art. 21, Parágrafo único, I",
+                    text: "ANALISAR os resultados apresentados pelas unidades participantes, em avaliações com periodicidade MÁXIMA SEMESTRAL, e propor os aperfeiçoamentos necessários;",
+                    page: "Página 10"
+                }
+            },
+            {
+                number: 73,
+                question: "Aos juízes de direito auxiliar aplica-se, para fins de comparecimento presencial mínimo, o mesmo regime",
+                options: [
+                    { letter: 'A', text: "dos juízes substitutos, devendo comparecer 4 dias por semana." },
+                    { letter: 'B', text: "dos juízes titulares da respectiva comarca." },
+                    { letter: 'C', text: "dos juízes de entrância final, devendo comparecer 3 dias por semana." },
+                    { letter: 'D', text: "a ser definido discricionariamente pelo diretor do fórum." },
+                    { letter: 'E', text: "dos desembargadores, com liberdade de agenda." },
+                    { letter: 'F', text: "dos juízes de vara única, com regime especial." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 24, § 2º",
+                    text: "Para os fins do disposto no caput e no §1º, APLICA-SE aos(às) juízes(as) de direito auxiliar o mesmo regime dos(as) juízes(as) titulares da respectiva comarca.",
+                    page: "Página 11"
+                }
+            },
+            {
+                number: 74,
+                question: "É dever do magistrado, quer esteja ou não em regime de teletrabalho, manter atualizados seus contatos telefônicos perante a",
+                options: [
+                    { letter: 'A', text: "Corregedoria Geral da Justiça." },
+                    { letter: 'B', text: "Secretaria da Magistratura (Portal da Magistratura)." },
+                    { letter: 'C', text: "Secretaria de Gestão de Pessoas - SGP." },
+                    { letter: 'D', text: "Presidência do Tribunal de Justiça." },
+                    { letter: 'E', text: "Escola Paulista da Magistratura." },
+                    { letter: 'F', text: "Associação Paulista de Magistrados - APAMAGIS." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 27, § 2º",
+                    text: "...todos(as) os(as) magistrados (as) DEVEM manter atualizados, perante a Secretaria da Magistratura (Portal da Magistratura), seus contatos telefônicos...",
+                    page: "Página 12"
+                }
+            },
+            {
+                number: 75,
+                question: "A Resolução nº 850/2021 considera pessoa com deficiência, para os fins de concessão de condição especial de trabalho, aquela abrangida pela Lei nº 13.146/2015, pela equiparação legal da pessoa com transtorno do espectro autista e, nos casos de doença grave, aquelas expostas na Lei nº 7.713/88. Esta última lei trata de isenção de",
+                options: [
+                    { letter: 'A', text: "imposto sobre produtos industrializados (IPI)." },
+                    { letter: 'B', text: "imposto de renda." },
+                    { letter: 'C', text: "contribuição previdenciária." },
+                    { letter: 'D', text: "imposto sobre a propriedade de veículos automotores (IPVA)." },
+                    { letter: 'E', text: "custas processuais." },
+                    { letter: 'F', text: "imposto sobre transmissão causa mortis e doação (ITCMD)." }
+                ],
+                answer: 'B',
+                justification: {
+                    article: "Art. 28, § 1º, Lei nº 7.713/88, Art. 6º",
+                    text: "Ficam isentos do imposto de renda os seguinte rendimentos percebidos por pessoas físicas...",
+                    page: "Página 13"
+                }
+            }
+        ];
+
+        const quizContent = document.getElementById('quiz-content');
+        let score = {
+            correct: 0,
+            incorrect: 0,
+            answered: 0
+        };
+
+        function renderQuiz() {
+            quizData.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question-card';
+                questionElement.id = `question-${q.number}`;
+
+                let optionsHTML = '';
+                q.options.forEach(opt => {
+                    optionsHTML += `
+                        <div>
+                            <label id="label-${q.number}-${opt.letter}" class="option-label" for="option-${q.number}-${opt.letter}">
+                                <div class="radio-circle"><div class="inner-circle"></div></div>
+                                <span class="font-bold mr-2">${opt.letter})</span>
+                                <span>${opt.text}</span>
+                            </label>
+                            <input type="radio" name="question-${q.number}" id="option-${q.number}-${opt.letter}" value="${opt.letter}">
+                        </div>
+                    `;
+                });
+
+                questionElement.innerHTML = `
+                    <p class="text-lg font-semibold text-gray-700 mb-4">
+                        <span class="text-blue-600 font-bold">QUESTÃO ${q.number}.</span> ${q.question}
+                    </p>
+                    <div id="options-${q.number}" class="space-y-2">
+                        ${optionsHTML}
+                    </div>
+                    <div id="feedback-${q.number}" class="feedback">
+                         <h4 class="font-bold text-gray-800 mb-2">Resposta Correta: ${q.answer}</h4>
+                         <p class="text-sm text-gray-700"><strong class="font-semibold">Artigo:</strong> ${q.justification.article}</p>
+                         <p class="text-sm text-gray-700 mt-1"><strong class="font-semibold">Justificativa:</strong> "${q.justification.text}"</p>
+                         <p class="text-xs text-gray-500 mt-2 text-right"><em>${q.justification.page}</em></p>
+                    </div>
+                `;
+                quizContent.appendChild(questionElement);
+            });
+
+            // Adiciona os event listeners depois de renderizar
+            quizData.forEach(q => {
+                q.options.forEach(opt => {
+                    const radio = document.getElementById(`option-${q.number}-${opt.letter}`);
+                    radio.addEventListener('change', () => handleAnswer(q.number, opt.letter));
+                });
+            });
+        }
+
+        function handleAnswer(questionNumber, selectedAnswer) {
+            const questionData = quizData.find(q => q.number === questionNumber);
+            const optionsContainer = document.getElementById(`options-${questionNumber}`);
+            
+            // Desabilita as outras opções
+            optionsContainer.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.disabled = true;
+            });
+             optionsContainer.querySelectorAll('.option-label').forEach(label => {
+                label.style.cursor = 'default';
+                label.style.pointerEvents = 'none';
+            });
+
+
+            const selectedLabel = document.getElementById(`label-${questionNumber}-${selectedAnswer}`);
+            selectedLabel.classList.add('selected');
+            const correctLabel = document.getElementById(`label-${questionNumber}-${questionData.answer}`);
+
+            if (selectedAnswer === questionData.answer) {
+                score.correct++;
+                selectedLabel.classList.add('correct');
+            } else {
+                score.incorrect++;
+                selectedLabel.classList.add('incorrect');
+                correctLabel.classList.add('correct');
+            }
+            
+            score.answered++;
+
+            // Mostra o feedback
+            const feedbackElement = document.getElementById(`feedback-${questionNumber}`);
+            feedbackElement.classList.add('visible');
+
+            // Verifica se o quiz terminou
+            if (score.answered === quizData.length) {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            const resultsCard = document.getElementById('results');
+            document.getElementById('correct-count').textContent = score.correct;
+            document.getElementById('incorrect-count').textContent = score.incorrect;
+            const percentage = ((score.correct / quizData.length) * 100).toFixed(1);
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            resultsCard.style.display = 'block';
+            resultsCard.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Inicia o Quiz
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
